@@ -1,0 +1,19 @@
+﻿<Application x:Class="laba_4_270925.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:laba_4_270925"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <LinearGradientBrush x:Key="LeftGradientBackground" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#E8F5E8" Offset="0.0"/>
+            <GradientStop Color="#C8E6C9" Offset="0.5"/>
+            <GradientStop Color="#A5D6A7" Offset="1.0"/>
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="RightGradientBackground" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#E3F2FD" Offset="0.0"/>
+            <GradientStop Color="#BBDEFB" Offset="0.5"/>
+            <GradientStop Color="#90CAF9" Offset="1.0"/>
+        </LinearGradientBrush>
+    </Application.Resources>
+</Application>

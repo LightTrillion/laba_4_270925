@@ -1,0 +1,145 @@
+﻿<Window x:Class="laba_4_270925.Window1"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:laba_4_270925"
+        mc:Ignorable="d"
+        Title="MultiEdit" Height="600" Width="900">
+    <Window.Resources>
+        <!-- Стиль для большого текстового поля -->
+        <Style x:Key="LargeTextBoxStyle" TargetType="TextBox">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="Background" Value="#FFF5F5"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="BorderBrush" Value="#4CAF50"/>
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="VerticalScrollBarVisibility" Value="Auto"/>
+            <Setter Property="HorizontalScrollBarVisibility" Value="Auto"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="AcceptsReturn" Value="True"/>
+            <Setter Property="VerticalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="Margin" Value="5"/>
+        </Style>
+
+        <!-- Стиль для маленького текстового поля -->
+        <Style x:Key="SmallTextBoxStyle" TargetType="TextBox">
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="FontFamily" Value="Consolas"/>
+            <Setter Property="Background" Value="#F8F8F8"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#CCCCCC"/>
+            <Setter Property="Padding" Value="5"/>
+            <Setter Property="VerticalScrollBarVisibility" Value="Auto"/>
+            <Setter Property="HorizontalScrollBarVisibility" Value="Auto"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="AcceptsReturn" Value="True"/>
+            <Setter Property="VerticalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="Margin" Value="3"/>
+            <Setter Property="MaxHeight" Value="80"/>
+        </Style>
+
+        <!-- Стиль для активного большого текстового поля -->
+        <Style x:Key="ActiveLargeTextBoxStyle" TargetType="TextBox" BasedOn="{StaticResource LargeTextBoxStyle}">
+            <Setter Property="BorderBrush" Value="#2196F3"/>
+            <Setter Property="Background" Value="#E3F2FD"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+
+        <!-- Стиль для меток разделов -->
+        <Style x:Key="SectionLabelStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#333333"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Padding" Value="5"/>
+            <Setter Property="Background" Value="#E8F5E8"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Border Grid.Row="0" Grid.ColumnSpan="2">
+            <Button Content="Назад" Click=""/>
+        </Border>
+        
+        <!-- Левая панель с градиентом -->
+        <Border Grid.Column="0" Grid.Row="1" Background="{StaticResource LeftGradientBackground}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Text="Левая панель" Style="{StaticResource SectionLabelStyle}"/>
+
+                <!-- Большое текстовое поле -->
+                <TextBox Grid.Row="1" 
+                         x:Name="LeftLargeTextBox" 
+                         Style="{StaticResource LargeTextBoxStyle}"
+                         Text="Большой текстовый редактор - левая панель.&#x0a;Начните вводить текст здесь..."
+                         GotFocus="TextBox_GotFocus"/>
+
+                <!-- Маленькие текстовые поля -->
+                <TextBox Grid.Row="2" 
+                         x:Name="LeftSmallTextBox1" 
+                         Style="{StaticResource SmallTextBoxStyle}"
+                         Text="Маленькое поле 1"
+                         GotFocus="TextBox_GotFocus"/>
+
+                <TextBox Grid.Row="3" 
+                         x:Name="LeftSmallTextBox2" 
+                         Style="{StaticResource SmallTextBoxStyle}"
+                         Text="Маленькое поле 2"
+                         GotFocus="TextBox_GotFocus"/>
+            </Grid>
+        </Border>
+
+        <!-- Правая панель с градиентом -->
+        <Border Grid.Column="1" Grid.Row="1" Background="{StaticResource RightGradientBackground}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Text="Правая панель" Style="{StaticResource SectionLabelStyle}"/>
+
+                <!-- Большое текстовое поле -->
+                <TextBox Grid.Row="1" 
+                         x:Name="RightLargeTextBox" 
+                         Style="{StaticResource LargeTextBoxStyle}"
+                         Text="Большой текстовый редактор - правая панель.&#x0a;Начните вводить текст здесь..."
+                         GotFocus="TextBox_GotFocus"/>
+
+                <!-- Маленькие текстовые поля -->
+                <TextBox Grid.Row="2" 
+                         x:Name="RightSmallTextBox1" 
+                         Style="{StaticResource SmallTextBoxStyle}"
+                         Text="Маленькое поле 1"
+                         GotFocus="TextBox_GotFocus"/>
+
+                <TextBox Grid.Row="3" 
+                         x:Name="RightSmallTextBox2" 
+                         Style="{StaticResource SmallTextBoxStyle}"
+                         Text="Маленькое поле 2"
+                         GotFocus="TextBox_GotFocus"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
